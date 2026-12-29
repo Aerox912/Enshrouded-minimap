@@ -1,0 +1,280 @@
+{
+  "$schema": "https://bonsaibauer.github.io/shroudforge/schemas/extended.mod.schema.json",
+  "schemaVersion": 1,
+  "enabled": true,
+  "targets": [
+    "client"
+  ],
+  "settings": {
+    "position": {
+      "value": "top-right",
+      "label": "Position",
+      "control": "select",
+      "applyAt": "live",
+      "options": {
+        "top-right": "Top right",
+        "middle-right": "Middle right",
+        "bottom-right": "Bottom right",
+        "top-left": "Top left",
+        "middle-left": "Middle left",
+        "bottom-left": "Bottom left"
+      }
+    },
+    "offset": {
+      "value": 0,
+      "label": "Vertical offset",
+      "control": "slider",
+      "applyAt": "live",
+      "min": -1080,
+      "max": 1080,
+      "step": 1
+    },
+    "map_orientation": {
+      "value": "north-up",
+      "label": "Map orientation",
+      "control": "select",
+      "applyAt": "live",
+      "options": {
+        "north-up": "North up",
+        "rotating": "Rotate with player"
+      }
+    },
+    "toggle_key": {
+      "value": "SDL:67",
+      "label": "Toggle key",
+      "control": "keybind",
+      "applyAt": "live"
+    },
+    "toggle_key_secondary": {
+      "value": "SDL:85",
+      "label": "Alternate toggle key",
+      "control": "keybind",
+      "applyAt": "live"
+    },
+    "zoom_in_key": {
+      "value": "SDL:46",
+      "label": "Zoom in key",
+      "control": "keybind",
+      "applyAt": "live"
+    },
+    "zoom_in_key_secondary": {
+      "value": "SDL:87",
+      "label": "Alternate zoom in key",
+      "control": "keybind",
+      "applyAt": "live"
+    },
+    "zoom_out_key": {
+      "value": "SDL:45",
+      "label": "Zoom out key",
+      "control": "keybind",
+      "applyAt": "live"
+    },
+    "zoom_out_key_secondary": {
+      "value": "SDL:86",
+      "label": "Alternate zoom out key",
+      "control": "keybind",
+      "applyAt": "live"
+    },
+    "size_decrease_key": {
+      "value": "SDL:66",
+      "label": "Decrease map size key",
+      "control": "keybind",
+      "applyAt": "live"
+    },
+    "size_increase_key": {
+      "value": "SDL:68",
+      "label": "Increase map size key",
+      "control": "keybind",
+      "applyAt": "live"
+    },
+    "render_camera_fallback": {
+      "value": true,
+      "label": "Use camera pose fallback",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "map_sample_step": {
+      "value": 2,
+      "label": "Map sample step",
+      "control": "slider",
+      "applyAt": "live",
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    "max_icons": {
+      "value": 64,
+      "label": "Maximum map markers",
+      "control": "slider",
+      "applyAt": "live",
+      "min": 8,
+      "max": 128,
+      "step": 1
+    },
+    "map_light": {
+      "value": 55,
+      "label": "Map lighting",
+      "control": "slider",
+      "applyAt": "live",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "heading_smoothing_ms": {
+      "value": 55,
+      "label": "Heading smoothing",
+      "control": "slider",
+      "applyAt": "live",
+      "min": 0,
+      "max": 250,
+      "step": 5
+    },
+    "icon_style": {
+      "value": "original",
+      "label": "Map icon style",
+      "control": "select",
+      "applyAt": "live",
+      "options": {
+        "original": "Original",
+        "world-map": "World map"
+      }
+    },
+    "map_style": {
+      "value": "default",
+      "label": "Map style",
+      "control": "select",
+      "applyAt": "live",
+      "options": {
+        "default": "Default",
+        "original": "Original"
+      }
+    },
+    "show_fog_of_war": {
+      "value": true,
+      "label": "Show fog of war",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "show_world_markers": {
+      "value": true,
+      "label": "Show world markers",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "show_other_players": {
+      "value": true,
+      "label": "Show other players",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "show_pings": {
+      "value": true,
+      "label": "Show pings",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "show_waypoints": {
+      "value": true,
+      "label": "Show waypoints",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "show_death_markers": {
+      "value": true,
+      "label": "Show death markers",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "show_clock": {
+      "value": true,
+      "label": "Show clock",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "show_weather": {
+      "value": true,
+      "label": "Show weather",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "scale_percent": {
+      "value": 100,
+      "label": "Map size",
+      "control": "slider",
+      "applyAt": "live",
+      "min": 50,
+      "max": 200,
+      "step": 25
+    },
+    "map_shape": {
+      "value": "round",
+      "label": "Map shape",
+      "control": "select",
+      "applyAt": "live",
+      "options": {
+        "round": "Round",
+        "square": "Square"
+      }
+    },
+    "player_arrow_glow": {
+      "value": true,
+      "label": "Player arrow glow",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "player_arrow_glow_style": {
+      "value": "same-colour",
+      "label": "Player arrow glow style",
+      "control": "select",
+      "applyAt": "live",
+      "options": {
+        "same-colour": "Same colour",
+        "contrasting": "Contrasting"
+      }
+    },
+    "ping_glow": {
+      "value": true,
+      "label": "Ping glow",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "ping_glow_style": {
+      "value": "same-colour",
+      "label": "Ping glow style",
+      "control": "select",
+      "applyAt": "live",
+      "options": {
+        "same-colour": "Same colour",
+        "contrasting": "Contrasting"
+      }
+    },
+    "waypoint_glow": {
+      "value": true,
+      "label": "Waypoint glow",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "waypoint_glow_style": {
+      "value": "same-colour",
+      "label": "Waypoint glow style",
+      "control": "select",
+      "applyAt": "live",
+      "options": {
+        "same-colour": "Same colour",
+        "contrasting": "Contrasting"
+      }
+    },
+    "death_marker_glow": {
+      "value": true,
+      "label": "Death marker glow",
+      "control": "toggle",
+      "applyAt": "live"
+    },
+    "show_map": {
+      "value": true,
+      "label": "Show map",
+      "control": "toggle",
+      "applyAt": "live"
+    }
+  }
+}
