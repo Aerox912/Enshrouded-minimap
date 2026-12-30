@@ -1,4 +1,4 @@
-# ESM Minimap and Weather Clock 0.5.18
+# Minimap and Weather Clock 0.5.18
 
 An Enshrouded client mod for ShroudForge. Shows terrain, markers, waypoints, fog of war, the in-game clock and weather. Based on [elxokker’s Minimap](https://github.com/elxokker/Enshrouded-minimap), maintained by Aerox912. See [credits](shroudforge/package/CREDITS.md).
 
@@ -8,7 +8,7 @@ Use the Windows x64 ShroudForge 1.9.0 integration with native lifecycle, map v1 
 
 ## Setup
 
-With the game closed, place the complete `minimap_mod` folder under the active ShroudForge client profile’s `mods` directory. Keep your existing `extended.mod.json` when upgrading. Enable ESM Minimap and remove any competing minimap from the active profile before launching.
+With the game closed, extract the ZIP into the active ShroudForge client profile. This places the complete `minimap_mod` folder under its `mods` directory. Keep your existing `extended.mod.json` when upgrading. Enable Minimap and remove any competing minimap from the active profile before launching.
 
 | Default key | Action |
 | --- | --- |
@@ -18,31 +18,24 @@ With the game closed, place the complete `minimap_mod` folder under the active S
 
 To show just the clock, turn off **Show map** and **Show weather** and leave **Show clock** enabled. Configure position, orientation, marker visibility and controls in the mod settings.
 
-## Build from source
+## Build the ZIP
 
-Use Visual Studio 2022 with the C++ x64 tools and CMake 3.25 or newer. Point `SF` to a [ShroudForge checkout at 45110729](https://github.com/bonsaibauer/shroudforge/commit/451107295a01c0a0a7965a62dbc92c8778844729) with submodules initialized. This is the SDK revision used for the offline build.
+On Windows x64, install Visual Studio 2022 with the C++ desktop tools, CMake 3.25 or newer and PowerShell. All Minimap assets are tracked here. No game installation is needed for the build.
 
-The reference client also defers loading map packages until after game image inspection and separates display visibility from permission to consume gameplay input. Those host changes are separate from the SDK revision below. Without them the widget can be missing or show only terrain.
-
-From the repository root in PowerShell, using your own local paths
+Use a ShroudForge source checkout with its submodules initialized. The [tested revision](https://github.com/Aerox912/shroudforge/commit/96b9f7fb1f36caf4569419ce75487c62dcc23419) includes the map startup and HUD fixes from [PR #116](https://github.com/bonsaibauer/shroudforge/pull/116). From this repository in PowerShell, adjust the paths to your checkout.
 
 ```powershell
-cmake -S shroudforge -B build/sf -G "Visual Studio 17 2022" -A x64 -DSF=C:/src/shroudforge
-cmake --build build/sf --config Release
+.\build-shroudforge.ps1 -ShroudForge C:\src\shroudforge
 ```
 
-The installable folder is `build/sf/mods/minimap_mod`. Use the full folder.
+The script writes `build/Enshrouded-Minimap-0.5.18-ShroudForge.zip` and prints its SHA-256. Use `-OutputDirectory` for another destination. Existing archives are preserved. The older `build-release.ps1` and `package-release.ps1` scripts build the legacy mod.
 
-## Verification
+## Offline verification
 
-For the offline tests, build ShroudForge’s native Release targets first. Set `SF_BUILD` to its native build directory if it differs from `<SF>/build/native-runtime`.
+To test the DLL before packaging, supply the directory containing ShroudForge’s built native Release targets.
 
 ```powershell
-cmake -S shroudforge -B build/sf -DBUILD_TESTING=ON
-cmake --build build/sf --config Release
-ctest --test-dir build/sf -C Release --output-on-failure
+.\build-shroudforge.ps1 -ShroudForge C:\src\shroudforge -ShroudForgeBuild C:\src\shroudforge\build\native-runtime -OutputDirectory build\tested
 ```
 
-The four offline tests load the built DLL with the ShroudForge registry and simulated session inputs. They cover normal rendering, unavailable map data and input isolation. They do not start Enshrouded.
-
-[Earlier Minimap builds](README-legacy.md) use the old loader and packaging scripts. The source for this version lives in [shroudforge/](shroudforge/).
+The four tests exercise drawing, unavailable map data and input isolation against simulated session data. A failed test stops packaging. They do not start Enshrouded.

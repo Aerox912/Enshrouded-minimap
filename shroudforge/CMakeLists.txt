@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(esm_minimap LANGUAGES CXX)
+project(enshrouded_minimap LANGUAGES CXX)
 set(SF "" CACHE PATH "ShroudForge checkout with native map and overlay support")
 set(native "${SF}/modules/game-runtime/native")
 set(bridge "${SF}/modules/mod-runtime/native_bridge")

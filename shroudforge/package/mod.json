@@ -1,7 +1,7 @@
 {
   "$schema": "../../modules/modloader/manifest/manifest.schema.json",
   "id": "minimap_mod",
-  "name": "ESM Minimap",
+  "name": "Minimap",
   "version": "0.5.18",
   "description": "Client minimap and map overlay for Enshrouded.",
   "authors": [
