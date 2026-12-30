@@ -1,14 +1,24 @@
 # Minimap and Weather Clock 0.5.18
 
+[**Download Minimap 0.5.18 for Windows x64 (.zip)**](https://github.com/Aerox912/Enshrouded-minimap/releases/download/v0.5.18/Enshrouded-Minimap-0.5.18-ShroudForge.zip) · [Latest release](https://github.com/Aerox912/Enshrouded-minimap/releases/latest)
+
 An Enshrouded client mod for ShroudForge. Shows terrain, markers, waypoints, fog of war, the in-game clock and weather. Based on [elxokker’s Minimap](https://github.com/elxokker/Enshrouded-minimap), maintained by Aerox912. See [credits](shroudforge/package/CREDITS.md).
 
 ## Requirements
 
-Use the Windows x64 ShroudForge 1.9.0 integration with native lifecycle, map v1 and programmable overlay v3. Full map data requires a compatible game profile and the host startup and HUD fixes. A version number alone does not establish support. With an unavailable map service, the short camera fallback can display terrain without providing live markers. Display-only frames cannot activate hotkeys.
+**ShroudForge 1.9.0 for Windows x64** with the map and HUD fixes from [PR #116](https://github.com/bonsaibauer/shroudforge/pull/116) is required. Minimap uses the native plugin lifecycle, map v1 and programmable overlay v3. Without the map service, you may see terrain without live markers.
 
-## Setup
+[**Download the ShroudForge 1.9.0-dev.52821649307 client ZIP**](https://github.com/bonsaibauer/shroudforge/releases/download/v1.9.0-dev.52821649307/client-shroudforge-1.9.0-52821649307.zip). This [official development build](https://github.com/bonsaibauer/shroudforge/releases/tag/v1.9.0-dev.52821649307) includes the fixes. Minimap passed offline tests against [ShroudForge 1.9.0 revision `96b9f7fb`](https://github.com/Aerox912/shroudforge/commit/96b9f7fb1f36caf4569419ce75487c62dcc23419). The linked development build has not been tested in-game with this ZIP.
 
-With the game closed, extract the ZIP into the active ShroudForge client profile. This places the complete `minimap_mod` folder under its `mods` directory. Keep your existing `extended.mod.json` when upgrading. Enable Minimap and remove any competing minimap from the active profile before launching.
+## Install
+
+1. Close Enshrouded. If you need ShroudForge, extract its client ZIP into the game folder so `dinput8.dll` and the `shroudforge` folder sit beside `enshrouded.exe`.
+2. Open the **Minimap ZIP** and copy the entire `minimap_mod` folder from inside `mods` into your active profile’s mods folder. If you’re upgrading, skip overwriting `extended.mod.json` to keep your settings.
+   - **Default profile** uses `<game>/mods/` unless you configured a different folder.
+   - **Named profiles** use `<game>/shroudforge/client-profiles/<profile-id>/mods/`.
+3. Check that the manifest is at `mods/minimap_mod/mod.json`. Enable **Minimap** in ShroudForge, disable competing minimaps, apply the profile and start the game.
+
+## Controls
 
 | Default key | Action |
 | --- | --- |
@@ -22,7 +32,7 @@ To show just the clock, turn off **Show map** and **Show weather** and leave **S
 
 On Windows x64, install Visual Studio 2022 with the C++ desktop tools, CMake 3.25 or newer and PowerShell. All Minimap assets are tracked here. No game installation is needed for the build.
 
-Use a ShroudForge source checkout with its submodules initialized. The [tested revision](https://github.com/Aerox912/shroudforge/commit/96b9f7fb1f36caf4569419ce75487c62dcc23419) includes the map startup and HUD fixes from [PR #116](https://github.com/bonsaibauer/shroudforge/pull/116). From this repository in PowerShell, adjust the paths to your checkout.
+Check out [ShroudForge revision `96b9f7fb`](https://github.com/Aerox912/shroudforge/commit/96b9f7fb1f36caf4569419ce75487c62dcc23419) and initialize its submodules. From this repository in PowerShell, adjust the paths to your checkout.
 
 ```powershell
 .\build-shroudforge.ps1 -ShroudForge C:\src\shroudforge
